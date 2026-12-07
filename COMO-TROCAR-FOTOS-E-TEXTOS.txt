@@ -1,0 +1,207 @@
+=====================================================================
+  COMO TROCAR AS FOTOS E OS TEXTOS DO SITE — passo a passo
+=====================================================================
+
+Resumo: TODOS os textos e o nome de TODAS as fotos ficam num arquivo só,
+o "conteudo.js". As fotos em si ficam na pasta "fotos".
+Você não precisa mexer em nenhum outro arquivo.
+
+Existem dois jeitos de editar:
+  JEITO A — Pelo editor visual (sem ver código)      -> parte 2
+  JEITO B — Direto no arquivo conteudo.js            -> partes 3 e 4
+
+
+---------------------------------------------------------------------
+PARTE 1 — ABRIR O SITE NO COMPUTADOR (vale para os dois jeitos)
+---------------------------------------------------------------------
+
+1. Dê dois cliques no arquivo "abrir-site.bat".
+2. Uma janela preta abre e o navegador vai para http://localhost:5500
+3. Deixe a janela preta aberta enquanto estiver editando.
+   Para desligar, é só fechar a janela.
+
+Importante: não abra o index.html direto com dois cliques, porque
+as fotos da galeria 3D não carregam assim.
+
+
+---------------------------------------------------------------------
+PARTE 2 — JEITO A: USANDO O EDITOR VISUAL
+---------------------------------------------------------------------
+
+1. Com o site aberto (parte 1), digite no navegador:
+      http://localhost:5500/editor.html
+2. Use as abas no topo:
+      Casal     -> nomes, data do namoro, frase de abertura, carta
+      Memórias  -> fotos, títulos, datas, locais, mensagens
+      Músicas   -> músicas do site
+      Segredos  -> palavra mágica, carta trancada, corações etc.
+3. Para trocar a FOTO de uma memória:
+   - Arraste a foto do seu computador para o quadro tracejado
+     da memória. O caminho (ex.: fotos/praia.jpg) é preenchido sozinho.
+4. Para trocar um TEXTO: clique no campo e escreva.
+5. Clique em "Ver na galeria" para conferir como ficou (ainda não salva).
+6. Para salvar, escolha uma opção:
+   - "Salvar direto na pasta" (Chrome ou Edge): escolha a pasta
+     site_amor e dê permissão. Ele grava o conteudo.js e já copia
+     as fotos para a pasta "fotos". É o mais fácil.
+   - "Salvar (baixar conteudo.js)": baixa um arquivo novo.
+     Coloque esse arquivo na pasta site_amor, substituindo o antigo,
+     e COPIE AS FOTOS para a pasta "fotos" você mesmo.
+7. Clique em "Verificar" para ver se tem alguma foto faltando
+   ou data errada.
+8. Recarregue o site (tecla F5) para ver as mudanças.
+
+
+---------------------------------------------------------------------
+PARTE 3 — JEITO B: TROCAR AS FOTOS PELO ARQUIVO
+---------------------------------------------------------------------
+
+Passo 1 — Preparar a foto
+  - Formatos aceitos: .jpg, .jpeg, .png, .webp, .avif
+  - Ideal: até 2000 px no lado maior e menos de 500 KB.
+    Foto de celular costuma ser grande demais (3 a 5 MB). Para
+    diminuir: https://squoosh.app (arraste a foto, escolha WebP,
+    qualidade 80, redimensione para 2000 px).
+  - Qualquer formato serve: em pé, deitada ou quadrada.
+
+Passo 2 — Dar um nome simples
+  - Sem espaços e sem acentos, de preferência:
+      primeiro-encontro.jpg   pedido.jpg   praia-2024.webp
+  - Maiúsculas e minúsculas contam: "Praia.JPG" é diferente
+    de "praia.jpg".
+
+Passo 3 — Copiar a foto para a pasta "fotos"
+  - A pasta fica dentro de site_amor:  site_amor\fotos\
+
+Passo 4 — Avisar o site qual foto usar
+  - Abra o "conteudo.js" com o Bloco de Notas ou o VS Code
+    (botão direito > Abrir com > Bloco de Notas).
+  - Procure a parte "memorias:". Cada memória tem uma linha assim:
+        foto: "",
+  - Escreva o caminho da foto entre as aspas:
+        foto: "fotos/primeiro-encontro.jpg",
+  - O nome tem que ser EXATAMENTE igual ao do arquivo.
+
+Passo 5 — Salvar e conferir
+  - Salve o arquivo (Ctrl + S) e recarregue o site (F5).
+  - Se aparecer uma imagem provisória no lugar da foto, o nome
+    está diferente do arquivo, ou a foto não está na pasta "fotos".
+
+Onde cada foto aparece:
+  - Cada memória vira um quadro na galeria 3D e tem sua página própria.
+  - As 5 PRIMEIRAS memórias da lista também aparecem flutuando no topo
+    da página inicial (no computador). Para mudar quais fotos ficam ali,
+    mude a ordem das memórias no conteudo.js.
+  - A ordem das memórias no arquivo é a ordem na galeria.
+
+Para ADICIONAR uma memória nova:
+  - Copie um bloco inteiro de memória, do "{" até o "},", e cole logo
+    abaixo. Depois troque os textos. Exemplo:
+
+    {
+      id: "praia-2024",              <- nome único, sem espaços
+      foto: "fotos/praia-2024.jpg",
+      titulo: "Aquela praia",
+      data: "2024-01-09",            <- sempre ANO-MÊS-DIA
+      local: "Ubatuba, SP",
+      mensagem: "O que esse dia significa para mim.",
+      segredo: "Mensagem escondida (pode apagar esta linha).",
+      favorita: false
+    },
+
+Para APAGAR uma memória: apague o bloco inteiro, do "{" até o "},".
+
+Capas das músicas (opcional): mesma ideia, mas a imagem vai na pasta
+"capas" (de preferência quadrada) e no conteudo.js você escreve
+     capa: "capas/nome-da-capa.jpg",
+
+
+---------------------------------------------------------------------
+PARTE 4 — JEITO B: TROCAR OS TEXTOS PELO ARQUIVO
+---------------------------------------------------------------------
+
+Abra o "conteudo.js". Tudo que está entre [colchetes] é texto de
+exemplo: apague os colchetes e escreva o seu.
+
+Regras para não quebrar nada:
+  - O texto fica SEMPRE entre aspas:   titulo: "Meu texto aqui",
+  - Não apague as aspas nem a vírgula do fim da linha.
+  - Se o seu texto tiver aspas, use aspas simples dentro: 'assim'.
+  - Para pular linha dentro de um texto, escreva \n
+    Para separar parágrafos (linha em branco), escreva \n\n
+  - Datas sempre no formato ANO-MÊS-DIA: "2023-08-06"
+
+O que cada parte do arquivo muda no site:
+
+  entrada  (tela do convite, antes de entrar no site)
+    senha .......... a chave que ela digita ("" = sem tela de entrada)
+    titulo ......... título do convite
+    mensagem ....... texto do convite
+
+  casal  (página inicial)
+    ele / ela ...................... primeiros nomes (logo e assinatura)
+    eleCompleto / elaCompleto ...... nomes completos (rodapé)
+    apelidoDela .................... usado nas saudações
+    dataInicio ..................... dia do pedido (contador "juntos há")
+    fraseAbertura .................. frase do topo da página inicial
+    cartaPrincipal ................. a carta do fim da página inicial
+
+    A carta é longa, então ela é escrita em pedaços ligados por "+":
+      cartaPrincipal:
+        "Primeiro parágrafo.\n\n" +
+        "Segundo parágrafo.\n\n" +
+        "Último parágrafo."
+    Cada pedaço entre aspas, com + no fim (menos o último).
+
+  galeria
+    titulo ......... o título gigante da galeria 3D
+
+  memorias  (cada memória)
+    titulo, data, local, mensagem ... aparecem no quadro e na página
+    segredo ......................... carta num envelope fechado
+                                      (opcional: pode apagar a linha)
+    favorita: true / false .......... já começa como favorita
+
+  musicas  (cada música)
+    titulo, artista, album .......... dados da música
+    momento ......................... texto no verso do card
+
+  segredos
+    palavraMagica / mensagemPalavraMagica ... ela digita a palavra em
+                                              qualquer página e aparece
+                                              a mensagem
+    cartaTrancada ........................... pergunta, resposta e carta
+                                              do cadeado
+    coracoesEscondidos ...................... as 5 mensagens dos
+                                              coraçõezinhos escondidos
+    versoDaFoto ............................. mensagem que aparece ao
+                                              segurar uma foto do topo
+    mensagemFinal ........................... aparece quando ela acha
+                                              todos os segredos
+
+Depois de trocar: salve (Ctrl + S) e recarregue o site (F5).
+
+
+---------------------------------------------------------------------
+PARTE 5 — DEU ERRO? (a página ficou em branco ou estranha)
+---------------------------------------------------------------------
+
+Quase sempre é uma aspa ou vírgula que sumiu. Confira:
+  - Toda linha de texto tem aspas no começo e no fim?
+  - Toda linha termina com vírgula (menos a última de um bloco)?
+  - Nenhum "{" ou "}" foi apagado sem querer?
+Dica: no editor (parte 2), o botão "Verificar" aponta os problemas.
+Dica 2: antes de mexer, faça uma cópia do conteudo.js (ex.:
+conteudo-backup.js). Se der errado, é só voltar a cópia.
+
+
+---------------------------------------------------------------------
+PARTE 6 — SITE JÁ PUBLICADO NA INTERNET
+---------------------------------------------------------------------
+
+Mexer no computador NÃO muda o site publicado. Depois de editar,
+envie de novo para a hospedagem (Hostinger, Vercel...):
+  - o arquivo conteudo.js
+  - as fotos novas da pasta "fotos" (e capas/músicas novas, se houver)
+
+Mais detalhes sobre músicas, segredos e publicação: COMO-EDITAR.md

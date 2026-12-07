@@ -1,0 +1,20 @@
+FOTOS
+=====
+
+Coloque aqui as fotos das memórias.
+
+• Formatos aceitos: .jpg, .jpeg, .png, .webp, .avif
+• Tamanho recomendado: até 2000 px no lado maior e menos de 500 KB.
+  Fotos de celular costumam ter 4000 px e 3-5 MB: reduza antes, o site fica bem mais rápido.
+• Qualquer proporção funciona (em pé, deitada, quadrada). A galeria ajusta sozinha.
+
+Como converter para WebP (fica bem menor):
+  - Online: https://squoosh.app  (arraste a foto, escolha WebP, qualidade ~80, redimensione para 2000 px)
+  - No Windows: abra no Paint e use 'Redimensionar' antes de salvar como JPG.
+
+Como nomear:
+  - Use nomes simples, de preferência sem espaços: primeiro-encontro.jpg, praia-2021.webp
+  - Espaços e acentos funcionam, mas o nome no conteudo.js precisa ser EXATAMENTE igual
+    (maiúsculas e minúsculas contam: Praia.JPG é diferente de praia.jpg).
+
+Depois, no conteudo.js (ou no editor.html), escreva:  foto: "fotos/primeiro-encontro.jpg"

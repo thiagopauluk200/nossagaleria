@@ -1,0 +1,11 @@
+MÚSICAS
+=======
+
+Coloque aqui os arquivos de áudio (.mp3 é o mais compatível; .m4a e .ogg também funcionam).
+
+• Use nomes simples: nossa-musica.mp3, musica-do-pedido.mp3
+• No conteudo.js (ou no editor.html), escreva:  arquivo: "musicas/nossa-musica.mp3"
+• Para começar a música num trecho específico, use  inicio: 42  (em segundos).
+• Tamanho: um mp3 de 128-192 kbps deixa cada música com 3-5 MB, o que carrega rápido.
+
+Enquanto o arquivo não existir, o card aparece um pouco apagado e avisa onde colocar.

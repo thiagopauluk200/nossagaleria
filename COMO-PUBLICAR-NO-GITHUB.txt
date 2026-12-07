@@ -1,0 +1,185 @@
+=====================================================================
+  COMO SUBIR O SITE NO GITHUB PELO TERMINAL E PUBLICAR NO GITHUB PAGES
+=====================================================================
+
+No final, o site fica num endereço assim:
+    https://SEU-USUARIO.github.io/site-amor/
+
+Neste computador o Git e o GitHub CLI (comando "gh") já estão instalados.
+Se for usar outro computador, instale antes:
+    Git ............ https://git-scm.com/download/win
+    GitHub CLI ..... https://cli.github.com
+
+
+---------------------------------------------------------------------
+ANTES DE COMEÇAR — LEIA ISTO
+---------------------------------------------------------------------
+
+No plano grátis do GitHub, o GitHub Pages só funciona com repositório
+PÚBLICO. Isso quer dizer que QUALQUER pessoa pode ver todos os arquivos:
+as fotos, as cartas, a senha do convite, a resposta da carta trancada
+e os segredos que estão no conteudo.js.
+O site tem "noindex" (não aparece no Google), mas quem achar o seu
+perfil do GitHub vê o repositório.
+
+Se isso incomodar:
+  - Use um nome de repositório discreto, ou
+  - Assine o GitHub Pro (permite Pages com repositório privado), ou
+  - Publique na Hostinger ou na Vercel (veja COMO-EDITAR.md).
+
+
+---------------------------------------------------------------------
+PASSO 1 — ABRIR O TERMINAL NA PASTA DO SITE
+---------------------------------------------------------------------
+
+Opção A: no VS Code, abra a pasta site_amor e use o menu
+         Terminal > Novo Terminal.
+Opção B: abra o PowerShell e digite:
+
+    cd "C:\Users\user\Desktop\projetos\site_amor"
+
+
+---------------------------------------------------------------------
+PASSO 2 — CONFIGURAR O GIT (só na primeira vez neste computador)
+---------------------------------------------------------------------
+
+    git config --global user.name "Seu Nome"
+    git config --global user.email "seu-email@exemplo.com"
+
+Use o mesmo e-mail da sua conta do GitHub.
+
+
+---------------------------------------------------------------------
+PASSO 3 — ESCOLHER O QUE NÃO VAI PARA O GITHUB
+---------------------------------------------------------------------
+
+Crie um arquivo chamado ".gitignore" na pasta site_amor com este
+conteúdo (cada linha é algo que NÃO será enviado):
+
+    .claude/
+    abrir-site.bat
+    servidor.py
+    PROMPT-site-amor.md
+
+Pelo terminal, dá para criar o arquivo assim:
+
+    "
+    .claude/
+    abrir-site.bat
+    servidor.py
+    PROMPT-site-amor.md
+    " | Out-File -Encoding utf8 .gitignore
+
+Crie também um arquivo vazio chamado ".nojekyll". Ele avisa o GitHub
+Pages para publicar os arquivos como estão, sem processar nada:
+
+    New-Item .nojekyll -ItemType File
+
+
+---------------------------------------------------------------------
+PASSO 4 — CRIAR O REPOSITÓRIO LOCAL E O PRIMEIRO COMMIT
+---------------------------------------------------------------------
+
+    git init
+    git branch -M main
+    git add .
+    git commit -m "Primeira versão do site"
+
+O "git add ." junta todos os arquivos. O "commit" é como tirar uma
+foto do projeto nesse momento.
+
+
+---------------------------------------------------------------------
+PASSO 5 — ENTRAR NA SUA CONTA DO GITHUB (só na primeira vez)
+---------------------------------------------------------------------
+
+    gh auth login
+
+Responda assim:
+    Where do you use GitHub? ................... GitHub.com
+    Preferred protocol ......................... HTTPS
+    Authenticate Git with your credentials? .... Yes
+    How would you like to authenticate? ........ Login with a web browser
+
+Ele mostra um código de 8 letras. Aperte Enter, o navegador abre,
+cole o código e autorize.
+
+
+---------------------------------------------------------------------
+PASSO 6 — CRIAR O REPOSITÓRIO NO GITHUB E ENVIAR OS ARQUIVOS
+---------------------------------------------------------------------
+
+Um comando só cria o repositório e envia tudo:
+
+    gh repo create site-amor --public --source=. --remote=origin --push
+
+("site-amor" é o nome do repositório e também vira parte do endereço
+do site. Pode trocar por outro nome, sem espaços.)
+
+
+---------------------------------------------------------------------
+PASSO 7 — LIGAR O GITHUB PAGES
+---------------------------------------------------------------------
+
+Pelo terminal (troque SEU-USUARIO pelo seu usuário do GitHub):
+
+    gh api -X POST repos/SEU-USUARIO/site-amor/pages -f "source[branch]=main" -f "source[path]=/"
+
+Ou pelo site, se preferir:
+    1. Abra https://github.com/SEU-USUARIO/site-amor
+    2. Settings (Configurações) > Pages (no menu da esquerda)
+    3. Em "Source", escolha "Deploy from a branch"
+    4. Em "Branch", escolha "main" e a pasta "/ (root)". Clique em Save.
+
+Espere de 1 a 3 minutos e abra:
+    https://SEU-USUARIO.github.io/site-amor/
+
+Para acompanhar se já publicou:
+    gh run list
+(quando aparecer "completed" e "success", está no ar)
+
+
+---------------------------------------------------------------------
+PASSO 8 — ATUALIZAR O SITE DEPOIS (sempre que mudar algo)
+---------------------------------------------------------------------
+
+Trocou foto, texto, música? No terminal, na pasta site_amor:
+
+    git add .
+    git commit -m "Troquei as fotos"
+    git push
+
+Em 1 a 3 minutos o site publicado atualiza. Se não aparecer a mudança,
+recarregue a página com Ctrl + F5 (limpa o que ficou guardado).
+
+
+---------------------------------------------------------------------
+PROBLEMAS COMUNS
+---------------------------------------------------------------------
+
+* Foto aparece no computador mas NÃO aparece no site publicado
+  O GitHub diferencia maiúsculas de minúsculas. Se o arquivo é
+  "Praia.JPG" e no conteudo.js está "fotos/praia.jpg", no seu
+  computador funciona, mas no GitHub não. Deixe os nomes iguais.
+
+* "gh: command not found" / "gh não é reconhecido"
+  Feche e abra o terminal de novo. Se continuar, instale o GitHub CLI
+  (link no topo). Também dá para fazer sem ele: crie o repositório
+  pelo site github.com/new (sem marcar README) e depois rode:
+      git remote add origin https://github.com/SEU-USUARIO/site-amor.git
+      git push -u origin main
+  Na primeira vez, o Git abre o navegador para você entrar na conta.
+
+* "Updates were rejected" ao dar push
+  Alguém (ou você, pelo site) mudou algo direto no GitHub. Rode:
+      git pull --rebase
+      git push
+
+* Arquivo maior que 100 MB
+  O GitHub recusa. Diminua o arquivo (músicas em mp3 de 128-192 kbps
+  ficam com 3-5 MB; fotos de até 2000 px ficam com menos de 500 KB).
+
+* Página 404 no endereço do site
+  Confira se o index.html está na raiz do repositório (não dentro de
+  outra pasta) e se o Pages está apontando para "main" e "/ (root)".
+  Espere alguns minutos depois de ligar.

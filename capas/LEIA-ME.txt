@@ -1,0 +1,8 @@
+CAPAS (opcional)
+================
+
+Capas das músicas, de preferência QUADRADAS (ex.: 640 x 640 px, .jpg ou .webp).
+
+• No conteudo.js:  capa: "capas/nossa-musica.jpg"
+• Sem capa, o site desenha uma capa em gradiente com o título.
+• A cor do card sai da capa automaticamente. Se quiser escolher, use  cor: "#7A3E48"

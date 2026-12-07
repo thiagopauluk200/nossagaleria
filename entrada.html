@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Nosso universo</title>
+  <meta name="description" content="Um convite para você.">
+  <meta name="theme-color" content="#FFF9EC">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.3s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.2-7.6 10.2z' fill='none' stroke='%233A3550' stroke-width='1.8'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/oswald-normal-200_700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css?v=2">
+  <link rel="stylesheet" href="assets/css/entrada.css?v=2">
+</head>
+<body class="pagina-entrada">
+  <main class="entrada" id="conteudo">
+    <section class="convite" aria-labelledby="ent-titulo">
+      <svg class="ent-coracao" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.2-7.6 10.2z"/></svg>
+
+      <span class="mask"><p class="rise kicker" style="--d:80ms" data-ent-kicker>UM CONVITE PARA VOCÊ</p></span>
+      <h1 id="ent-titulo" class="ent-titulo">
+        <span class="mask"><span class="rise" style="--d:160ms">NÓS</span></span>
+        <span class="mask"><span class="rise" style="--d:220ms">DOIS</span></span>
+      </h1>
+      <span class="mask"><p class="rise ent-msg" style="--d:300ms" data-ent-msg></p></span>
+
+      <form class="ent-form" data-ent-form novalidate>
+        <label class="kicker ent-rot" for="chave">A chave do convite</label>
+        <div class="ent-campo" data-ent-campo>
+          <svg class="ent-chave" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="3.5"/><path d="M11 12h10M17 12v3M20 12v2"/></svg>
+          <input id="chave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-describedby="ent-erro">
+          <button type="button" class="ent-ver" data-ent-ver aria-label="Mostrar a chave" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <p class="erro-suave ent-erro" id="ent-erro" aria-live="polite" data-ent-erro></p>
+        <button type="submit" class="btn-escuro ent-entrar">ENTRAR <span class="seta" aria-hidden="true">→</span></button>
+      </form>
+
+      <p class="ent-rodape" data-ent-rodape></p>
+    </section>
+  </main>
+  <div class="ent-veu" aria-hidden="true"></div>
+
+  <!-- contagem de dias juntos, logo depois da chave certa (a mesma da página inicial) -->
+  <div class="abertura" aria-hidden="true" hidden>
+    <div class="abertura-centro">
+      <span class="mask"><span class="rise abertura-num">0000</span></span>
+      <span class="mask"><span class="rise abertura-leg kicker">dias ao seu lado</span></span>
+    </div>
+  </div>
+
+  <script src="conteudo.js?v=2"></script>
+  <script src="assets/js/entrada.js?v=2"></script>
+</body>
+</html>

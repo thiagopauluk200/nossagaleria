@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Nossa galeria — [Ela] &amp; [Ele]</title>
+  <meta name="description" content="Uma galeria com as nossas memórias.">
+  <meta name="theme-color" content="#FFF9EC">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.3s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.2-7.6 10.2z' fill='none' stroke='%233A3550' stroke-width='1.8'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/oswald-normal-200_700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-normal-200_800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-italic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dmmono-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css?v=2">
+  <link rel="stylesheet" href="assets/css/galeria.css?v=2">
+  <!-- three.js: cópia local primeiro; o CDN fica como reserva dentro do galeria.js -->
+  <script type="importmap">
+    { "imports": { "three": "./assets/vendor/three.module.js" } }
+  </script>
+  <script src="conteudo.js?v=2"></script>
+  <script src="assets/js/portao.js?v=2"></script>
+</head>
+<body class="pagina-galeria">
+
+  <main id="conteudo">
+    <!-- A sala 3D -->
+    <div id="gallery" aria-label="Galeria 3D: role ou arraste para caminhar, clique numa foto para chegar perto">
+      <div id="veil"><p class="kicker carregando" aria-live="polite">carregando memórias <span data-carregadas>0</span>/<span data-total>0</span></p></div>
+    </div>
+
+    <!-- Interface sobre a sala -->
+    <div class="gui">
+      <div class="setas">
+        <button type="button" class="circulo" data-seta="-1" aria-label="Memória anterior"></button>
+        <button type="button" class="circulo" data-seta="1" aria-label="Próxima memória"></button>
+      </div>
+      <div class="dica" aria-live="polite">
+        <span class="mask"><span class="rise" data-dica1>Role ou arraste para caminhar</span></span>
+        <span class="mask"><span class="rise" data-dica2>Clique numa foto para chegar perto</span></span>
+      </div>
+      <div class="alterna" role="group" aria-label="Modo de visualização">
+        <button type="button" class="on" data-modo="galeria" aria-pressed="true">GALERIA</button>
+        <button type="button" data-modo="lista" aria-pressed="false">LISTA</button>
+      </div>
+      <button type="button" class="som" data-som aria-pressed="false">♪ som</button>
+      <div class="legenda">
+        <span class="mask"><p class="rise kicker">VOCÊ ESTÁ CAMINHANDO POR</p></span>
+        <div class="legenda-linha">
+          <span class="mask"><h1 class="rise" data-titulo-galeria>NOSSAS MEMÓRIAS</h1></span>
+          <span class="mask link-mask"><button type="button" class="rise link-sub" data-modo="lista">VER TODAS AS MEMÓRIAS <span class="seta">→</span></button></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pilula-abrir" aria-hidden="true">ABRIR MEMÓRIA</div>
+
+    <!-- Página da memória -->
+    <section id="page" aria-hidden="true" aria-label="Memória">
+      <div class="pg-grade">
+        <div class="pg-esq">
+          <div class="pg-sticky">
+            <div class="pg-foto"><img alt=""></div>
+            <div class="pg-meta">
+              <span data-pos>01 / 09</span>
+              <button type="button" class="fav-btn" data-favoritar aria-pressed="false"><span class="ic"></span><span data-fav-rot>Favoritar</span></button>
+              <button type="button" class="meta-btn" data-ver-parede>↗ Ver na parede</button>
+            </div>
+          </div>
+        </div>
+        <div class="pg-dir">
+          <h2 class="pg-titulo" data-p-titulo></h2>
+          <p class="pg-quando" data-p-quando></p>
+          <p class="kicker pg-ha" data-p-ha></p>
+          <div class="pg-msg" data-p-msg></div>
+          <div class="envelope-area" data-envelope-area></div>
+          <nav class="pg-nav" aria-label="Navegar entre memórias">
+            <button type="button" data-ir="-1">← memória anterior</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" data-ir="1">próxima memória →</button>
+          </nav>
+          <div class="acordeao" data-acordeao></div>
+        </div>
+      </div>
+      <div class="mais">
+        <h2>MAIS MEMÓRIAS</h2>
+        <div class="mais-cards" data-mais></div>
+      </div>
+    </section>
+
+    <!-- Lista -->
+    <section id="list" aria-hidden="true" aria-labelledby="lista-titulo">
+      <h2 id="lista-titulo">TODAS AS NOSSAS MEMÓRIAS</h2>
+      <div class="chips" role="group" aria-label="Filtrar por ano" data-chips></div>
+      <div class="lista-cards" data-lista></div>
+    </section>
+
+    <!-- Aviso para quem abrir por file:// -->
+    <div class="aviso-arquivo" hidden>
+      <div>
+        <p class="kicker">QUASE LÁ</p>
+        <h2>A galeria precisa de um servidor local</h2>
+        <p>Abrindo o arquivo direto, o navegador bloqueia as fotos em 3D. Dê dois cliques em <b>abrir-site.bat</b>, na pasta do site — ele abre tudo em <b>http://localhost:5500</b>.</p>
+        <p>Se não funcionar, instale o Python (python.org, marcando “Add to PATH”) ou use a extensão <b>Live Server</b> do VS Code.</p>
+        <p style="margin-top:22px"><a class="pilula" href="index.html">Voltar ao início</a></p>
+      </div>
+    </div>
+  </main>
+
+  <audio data-audio-galeria preload="none"></audio>
+
+  <script type="module" src="assets/js/galeria.js?v=2"></script>
+</body>
+</html>

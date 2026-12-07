@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Nossa trilha sonora — [Ela] &amp; [Ele]</title>
+  <meta name="description" content="As músicas que contam a nossa história.">
+  <meta name="theme-color" content="#FFF9EC">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.3s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.2-7.6 10.2z' fill='none' stroke='%233A3550' stroke-width='1.8'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/oswald-normal-200_700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css?v=2">
+  <link rel="stylesheet" href="assets/css/musicas.css?v=2">
+  <script src="conteudo.js?v=2"></script>
+  <script src="assets/js/portao.js?v=2"></script>
+</head>
+<body class="pagina-musicas">
+  <main id="conteudo">
+    <section class="mus-topo" aria-labelledby="mus-titulo">
+      <span class="mask"><p class="rise kicker">AS MÚSICAS QUE CONTAM A NOSSA HISTÓRIA</p></span>
+      <h1 id="mus-titulo" class="mus-titulo">
+        <span class="mask"><span class="rise">NOSSA TRILHA</span></span>
+        <span class="mask"><span class="rise">SONORA</span></span>
+      </h1>
+    </section>
+
+    <section class="app" aria-label="Músicas">
+      <div class="app-in">
+        <div class="app-cab">
+          <p class="app-sub" data-resumo></p>
+          <p class="app-dica">Espaço toca/pausa · ← → avança 5s · Shift+← → troca de música</p>
+        </div>
+        <div class="grade-cards" data-cards></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Player fixo inferior -->
+  <div class="player" data-player aria-label="Tocando agora" hidden>
+    <div class="pl-prog-mob"><i data-pl-prog-mob></i></div>
+    <div class="pl-esq">
+      <div class="pl-capa"><img alt="" data-pl-capa></div>
+      <div class="pl-info"><p class="pl-t" data-pl-t></p><p class="pl-a" data-pl-a></p></div>
+      <button type="button" class="sp-ic pl-fav" data-pl-fav aria-label="Favoritar música" aria-pressed="false"></button>
+    </div>
+    <div class="pl-centro">
+      <div class="pl-ctrl">
+        <button type="button" class="sp-ic" data-acao="shuffle" aria-label="Ordem aleatória" aria-pressed="false"></button>
+        <button type="button" class="sp-ic" data-acao="ant" aria-label="Anterior"></button>
+        <button type="button" class="pl-play" data-acao="play" aria-label="Tocar"></button>
+        <button type="button" class="sp-ic" data-acao="prox" aria-label="Próxima"></button>
+        <button type="button" class="sp-ic" data-acao="repetir" aria-label="Repetir: desligado"></button>
+      </div>
+      <div class="pl-barra">
+        <span class="tempo" data-pl-atual>0:00</span>
+        <div class="barra" data-pl-barra role="slider" aria-label="Posição da música" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div>
+        <span class="tempo" data-pl-total>0:00</span>
+      </div>
+    </div>
+    <div class="pl-dir">
+      <span class="sp-ic vol-ic" aria-hidden="true"></span>
+      <input type="range" class="vol" min="0" max="1" step="0.01" value="1" aria-label="Volume" data-vol>
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" data-anuncio></p>
+
+  <script type="module" src="assets/js/musicas.js?v=2"></script>
+</body>
+</html>

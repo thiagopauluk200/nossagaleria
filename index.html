@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Nosso universo — [Ela] &amp; [Ele]</title>
+  <meta name="description" content="Um universo feito para nós dois.">
+  <meta name="theme-color" content="#FFF9EC">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.3s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.2-7.6 10.2z' fill='none' stroke='%233A3550' stroke-width='1.8'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/oswald-normal-200_700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dmmono-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css?v=2">
+  <link rel="stylesheet" href="assets/css/inicio.css?v=2">
+  <script>/* contagem de dias: aparece ao abrir ou recarregar o site; pula ao vir de outra página dele ou logo após a chave */try{var nv=(performance.getEntriesByType('navigation')[0]||{}).type,rf=document.referrer,interno=!!rf&&new URL(rf).origin===location.origin,pula=sessionStorage.getItem('nu-abertura-pular');sessionStorage.removeItem('nu-abertura-pular');if(pula||nv==='back_forward'||(nv!=='reload'&&interno))document.documentElement.classList.add('sem-abertura')}catch(e){}</script>
+  <script src="conteudo.js?v=2"></script>
+  <script src="assets/js/portao.js?v=2"></script>
+</head>
+<body class="pagina-inicio">
+
+  <!-- 5.1 Abertura (ao abrir ou recarregar o site) -->
+  <div class="abertura" aria-hidden="true">
+    <div class="abertura-centro">
+      <span class="mask"><span class="rise abertura-num">0000</span></span>
+      <span class="mask"><span class="rise abertura-leg kicker">dias ao seu lado</span></span>
+    </div>
+  </div>
+
+  <main id="conteudo">
+
+    <!-- 5.2 Hero -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero-fotos" aria-hidden="false"></div>
+      <div class="hero-texto">
+        <span class="mask"><p class="rise kicker" data-kicker-hero>UM UNIVERSO FEITO PARA VOCÊ</p></span>
+        <h1 id="hero-titulo" class="hero-titulo">
+          <span class="mask"><span class="rise">NÓS</span></span>
+          <span class="mask"><span class="rise">DOIS</span></span>
+        </h1>
+        <span class="mask"><p class="rise hero-frase" data-frase></p></span>
+        <div class="hero-acoes">
+          <span class="mask"><a class="rise link-sub" href="galeria.html">ENTRAR NA GALERIA <span class="seta">→</span></a></span>
+          <span class="mask"><a class="rise pilula" href="musicas.html">OUVIR NOSSAS MÚSICAS</a></span>
+        </div>
+      </div>
+      <div class="rolar" aria-hidden="true"><span class="linha"><i></i></span><span class="kicker">ROLE DEVAGAR</span></div>
+    </section>
+
+    <!-- 5.3 Contador -->
+    <section class="contador" aria-labelledby="cont-titulo">
+      <div class="faixa">
+        <div class="cont-topo revela">
+          <h2 id="cont-titulo" class="kicker">JUNTOS HÁ</h2>
+          <button type="button" class="cadeado" data-cadeado aria-label="Abrir a carta trancada"></button>
+        </div>
+        <div class="cont-grade" data-contador aria-live="off"></div>
+        <p class="cont-frase revela">e cada um deles valeu a pena.</p>
+      </div>
+    </section>
+
+    <!-- 5.4 Nossa história -->
+    <section class="historia" id="historia" aria-labelledby="hist-titulo">
+      <div class="faixa">
+        <p class="kicker revela">A LINHA DO TEMPO</p>
+        <h2 id="hist-titulo" class="titulo-secao revela">NOSSA HISTÓRIA</h2>
+        <div class="linha-tempo">
+          <svg class="linha-svg" aria-hidden="true" preserveAspectRatio="none"><path /></svg>
+          <ol class="marcos" data-marcos></ol>
+        </div>
+        <div class="hist-mais revela"><a class="pilula" href="galeria.html#lista">VER TODAS AS MEMÓRIAS</a></div>
+      </div>
+    </section>
+
+    <!-- 5.5 Portas -->
+    <section class="portas" aria-labelledby="portas-titulo">
+      <div class="faixa">
+        <h2 id="portas-titulo" class="sr-only">Para onde ir</h2>
+        <a class="porta porta-galeria revela" href="galeria.html">
+          <div class="porta-visual corredor" aria-hidden="true" data-corredor></div>
+          <div class="porta-texto">
+            <p class="kicker">A GALERIA</p>
+            <h3>Caminhe pelas nossas lembranças.</h3>
+            <span class="link-sub">ENTRAR <span class="seta">→</span></span>
+          </div>
+        </a>
+        <a class="porta porta-musicas revela" href="musicas.html" style="--d:120ms">
+          <div class="porta-visual mini-player" aria-hidden="true" data-mini-player></div>
+          <div class="porta-texto">
+            <p class="kicker">AS MÚSICAS</p>
+            <h3>A trilha sonora da gente.</h3>
+            <span class="link-sub">OUVIR <span class="seta">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5.6 Carta -->
+    <section class="carta" aria-labelledby="carta-titulo">
+      <div class="carta-col">
+        <p class="kicker revela">UMA CARTA</p>
+        <h2 id="carta-titulo" class="sr-only">Carta</h2>
+        <div class="carta-texto" data-carta></div>
+        <p class="carta-assina revela" data-assina></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5.7 Rodapé -->
+  <footer class="rodape">
+    <div class="faixa">
+      <p data-feito></p>
+      <p class="kicker" data-hoje></p>
+      <p class="rodape-seg"><button type="button" class="kicker" data-abre="segredos" data-seg-texto>segredos encontrados</button><span data-cor-rodape></span></p>
+    </div>
+  </footer>
+
+  <!-- Modal da carta trancada -->
+  <div class="modal" id="modal-trancada" role="dialog" aria-modal="true" aria-labelledby="tranc-titulo">
+    <div class="modal-caixa">
+      <button type="button" class="icone-btn fechar" data-fecha aria-label="Fechar"></button>
+      <p class="kicker">UMA CARTA TRANCADA</p>
+      <h2 id="tranc-titulo">Responda para abrir</h2>
+      <form data-form-trancada>
+        <label class="pergunta" for="resp-trancada" data-pergunta></label>
+        <input class="campo" id="resp-trancada" autocomplete="off" spellcheck="false">
+        <p class="erro-suave" aria-live="polite" data-erro></p>
+        <button type="submit" class="btn-escuro">ABRIR A CARTA</button>
+      </form>
+      <div class="texto-carta" data-carta-aberta hidden></div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/inicio.js?v=2"></script>
+</body>
+</html>
