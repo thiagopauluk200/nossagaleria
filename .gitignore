@@ -2,13 +2,3 @@
 abrir-site.bat
 servidor.py
 PROMPT-site-amor.md
-
-# Conteúdo ORIGINAL: fica só neste computador.
-# No GitHub vai apenas a versão criptografada (pasta cofre/), gerada pelo proteger-site.bat.
-conteudo.js
-fotos/*
-musicas/*
-capas/*
-!fotos/LEIA-ME.txt
-!musicas/LEIA-ME.txt
-!capas/LEIA-ME.txt

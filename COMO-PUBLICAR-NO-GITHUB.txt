@@ -12,15 +12,13 @@ Se for usar outro computador, instale antes:
 
 
 ---------------------------------------------------------------------
-ANTES DE COMEÇAR — O SITE É TRANCADO
+ANTES DE COMEÇAR — LEIA ISTO
 ---------------------------------------------------------------------
 
-O repositório é público, mas o conteúdo NÃO: textos, fotos, músicas e
-capas vão criptografados (pasta "cofre"), e a chave não está em arquivo
-nenhum. Os originais (conteudo.js, fotos/, musicas/, capas/) ficam só no
-seu computador: o .gitignore impede que eles subam.
-
-SEMPRE rode o "proteger-site.bat" antes de dar git add / commit / push.
+No plano grátis do GitHub, o GitHub Pages só funciona com repositório
+PÚBLICO. A chave do convite não fica escrita em lugar nenhum (só uma
+impressão digital dela), mas os textos e as fotos ficam nos arquivos:
+quem abrir o repositório consegue ver.
 
 ---------------------------------------------------------------------
 PASSO 1 — ABRIR O TERMINAL NA PASTA DO SITE
@@ -137,8 +135,7 @@ Para acompanhar se já publicou:
 PASSO 8 — ATUALIZAR O SITE DEPOIS (sempre que mudar algo)
 ---------------------------------------------------------------------
 
-Trocou foto, texto, música? Primeiro dê dois cliques em
-"proteger-site.bat" e digite a chave. Depois, no terminal, na pasta site_amor:
+Trocou foto, texto, música? No terminal, na pasta site_amor:
 
     git add .
     git commit -m "Troquei as fotos"

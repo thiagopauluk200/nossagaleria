@@ -134,9 +134,11 @@ Regras para não quebrar nada:
 O que cada parte do arquivo muda no site:
 
   entrada  (tela do convite, antes de entrar no site)
-    titulo ......... título do convite   } aparecem ANTES da chave:
-    mensagem ....... texto do convite    } nada secreto aqui
-    (a chave NÃO fica no arquivo: ela é pedida pelo proteger-site.bat)
+    chave .......... impressão digital da chave (NÃO edite à mão:
+                     para trocar a chave, use o editor.html,
+                     aba Casal > "Nova chave do convite")
+    titulo ......... título do convite
+    mensagem ....... texto do convite
 
   casal  (página inicial)
     ele / ela ...................... primeiros nomes (logo e assinatura)
@@ -199,16 +201,10 @@ conteudo-backup.js). Se der errado, é só voltar a cópia.
 PARTE 6 — SITE JÁ PUBLICADO NA INTERNET
 ---------------------------------------------------------------------
 
-Mexer no computador NÃO muda o site publicado. O site publicado é
-TRANCADO: o conteudo.js e as fotos/músicas originais NÃO vão para a
-internet, só a versão criptografada (pasta "cofre").
-
-Depois de editar:
-  1. Dê dois cliques em "proteger-site.bat" e digite a chave do convite.
-     (Ele tranca tudo de novo na pasta "cofre". A chave não é gravada.)
-  2. No terminal, na pasta do site:
-        git add .
-        git commit -m "Troquei as fotos"
-        git push
+Mexer no computador NÃO muda o site publicado. Depois de editar,
+no terminal, na pasta do site:
+    git add .
+    git commit -m "Troquei as fotos"
+    git push
 
 Mais detalhes sobre músicas, segredos e publicação: COMO-EDITAR.md

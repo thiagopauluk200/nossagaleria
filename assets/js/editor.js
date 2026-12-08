@@ -16,7 +16,7 @@ try { dados = JSON.parse(sessionStorage.getItem("nu-rascunho") || "null"); } cat
 if (!dados) dados = clonar(window.CONTEUDO || {});
 // rascunhos antigos não têm "entrada": usa a do conteudo.js atual (para não sumir com a tela da chave)
 dados.entrada = dados.entrada || clonar((window.CONTEUDO || {}).entrada || { titulo: "", mensagem: "" });
-delete dados.entrada.senha; // a senha não fica mais no conteudo.js (veja proteger-site.bat)
+delete dados.entrada.senha; // a chave não fica escrita: só a impressão digital (entrada.chave)
 dados.casal = dados.casal || {};
 dados.galeria = dados.galeria || {};
 dados.memorias = dados.memorias || [];
@@ -96,11 +96,33 @@ function painelCasal() {
   const sub = document.createElement("p");
   sub.className = "ajuda";
   sub.style.marginBottom = "18px";
-  sub.textContent = "Antes de abrir o site, ela digita a chave do convite. A chave não fica aqui: ela é escolhida no proteger-site.bat, que tranca o site antes de publicar. Estes dois textos aparecem antes da chave, então não escreva nada secreto neles.";
+  sub.textContent = "Antes de abrir o site, ela digita a chave do convite. A chave nunca fica escrita no site: ele guarda só uma impressão digital dela. 5 tentativas erradas bloqueiam por 15 minutos.";
   const e = document.createElement("div");
   e.className = "campos";
   const en = dados.entrada;
+  // nova chave: vira impressão digital aqui mesmo, no navegador
+  const nc = document.createElement("div");
+  nc.innerHTML = `<label class="rot" for="nova-chave">Nova chave do convite</label><input class="campo-ed" id="nova-chave" type="password" autocomplete="new-password" placeholder="${en.chave && en.chave.hash ? "deixe vazio para manter a atual" : "sem chave: o site abre direto"}"><p class="ajuda" data-nc-msg>Ao salvar, o site passa a pedir a chave nova em todos os aparelhos. Não perca a chave: ela não fica escrita em lugar nenhum.</p>`;
+  const ncIn = $("input", nc), ncMsg = $("[data-nc-msg]", nc);
+  let ncT = null;
+  ncIn.addEventListener("input", () => {
+    clearTimeout(ncT);
+    const v = ncIn.value.normalize("NFKC").replace(/\s+/g, "");
+    if (!v) return;
+    if (v.length < 4) { ncMsg.textContent = "Use pelo menos 4 caracteres."; return; }
+    ncMsg.textContent = "Gerando…";
+    ncT = setTimeout(async () => {
+      const sal = crypto.getRandomValues(new Uint8Array(16)), iter = 300000;
+      const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(v), "PBKDF2", false, ["deriveBits"]);
+      const h = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: sal, iterations: iter }, k, 256));
+      const b = (u) => btoa(String.fromCharCode(...u));
+      en.chave = { sal: b(sal), iter, hash: b(h) };
+      mudou();
+      ncMsg.textContent = "Chave nova pronta. Clique em Salvar para valer.";
+    }, 500);
+  });
   e.append(
+    nc,
     campo(en, "titulo", "Frase de cima", { ajuda: "Ex.: “Um convite para você”." }),
     campo(en, "mensagem", "Mensagem", { cheio: true, area: true })
   );
@@ -400,10 +422,11 @@ ${linhaOpc("capa", m.capa, "      ")}${linhaOpc("cor", m.cor, "      ")}${linhaO
 
 window.CONTEUDO = {
 
-  /* ENTRADA — textos do convite (aparecem ANTES da chave: nada secreto aqui).
-     A chave não fica neste arquivo: ela é pedida pelo proteger-site.bat. */
+  /* ENTRADA — a chave do convite. "chave" é só a impressão digital dela;
+     para trocar, use o editor.html. Sem "chave", o site abre direto. */
   entrada: {
-    titulo: ${J((d.entrada || {}).titulo)},
+${(d.entrada || {}).chave && d.entrada.chave.hash ? `    chave: ${JSON.stringify(d.entrada.chave).replace(/"(sal|iter|hash)":/g, "$1: ").replace(/,/g, ", ").replace(/^\{/, "{ ").replace(/\}$/, " }")},   // impressão digital da chave (a chave não fica escrita)
+` : ""}    titulo: ${J((d.entrada || {}).titulo)},
     mensagem: ${J((d.entrada || {}).mensagem)}
   },
 

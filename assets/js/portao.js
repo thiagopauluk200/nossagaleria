@@ -1,9 +1,8 @@
 /* =====================================================================
    portao.js — manda para a tela de entrada (entrada.html) quem ainda
-   não abriu o cofre neste aparelho.
-   Carregado no <head> de cada página, logo depois do conteudo.js.
-   No site publicado, o conteudo.js só existe depois da chave certa
-   (o sw.js decifra o cofre). Sem ele, nada do conteúdo chega à página.
+   não digitou a chave do convite neste aparelho.
+   Carregado no <head> de cada página, logo depois do conteudo.js,
+   para a página nem aparecer antes do desvio.
    ===================================================================== */
 (function () {
   if (window.top !== window.self) {
@@ -11,8 +10,15 @@
     try { window.top.location = window.self.location; } catch (e) { /* bloqueado */ }
     return;
   }
-  if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js"); } catch (e) { /* ok */ } }
-  if (window.CONTEUDO && typeof window.CONTEUDO === "object") return;
+  var ch = ((window.CONTEUDO || {}).entrada || {}).chave;
+  if (!ch || !ch.hash) return; // sem chave no conteudo.js = sem tela de entrada
+
+  // marca guardada no aparelho; muda sozinha quando a chave muda
+  var esperado = "v2:" + ch.hash;
+  var ok = false;
+  try { ok = localStorage.getItem("nu-chave") === esperado; } catch (e) { /* sem localStorage */ }
+  if (!ok) { try { ok = sessionStorage.getItem("nu-chave") === esperado; } catch (e) { /* ok */ } }
+  if (ok) return;
 
   var aqui = location.pathname.split("/").pop() || "index.html";
   document.documentElement.style.visibility = "hidden";
