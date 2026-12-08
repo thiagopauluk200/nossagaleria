@@ -1,24 +1,18 @@
 /* =====================================================================
    portao.js — manda para a tela de entrada (entrada.html) quem ainda
-   não digitou a chave do convite neste aparelho.
-   Carregado no <head> de cada página, logo depois do conteudo.js,
-   para a página nem aparecer antes do desvio.
+   não abriu o cofre neste aparelho.
+   Carregado no <head> de cada página, logo depois do conteudo.js.
+   No site publicado, o conteudo.js só existe depois da chave certa
+   (o sw.js decifra o cofre). Sem ele, nada do conteúdo chega à página.
    ===================================================================== */
 (function () {
-  var entrada = (window.CONTEUDO || {}).entrada || {};
-  var senha = String(entrada.senha || "");
-  if (!senha) return; // sem senha no conteudo.js = sem tela de entrada
-
-  // marca guardada no aparelho; muda sozinha quando a senha muda
-  var h = 5381;
-  for (var i = 0; i < senha.length; i++) h = ((h << 5) + h + senha.charCodeAt(i)) | 0;
-  var esperado = "v1:" + (h >>> 0).toString(36);
-  window.__chaveEntrada = esperado;
-
-  var ok = false;
-  try { ok = localStorage.getItem("nu-chave") === esperado; } catch (e) { /* sem localStorage */ }
-  if (!ok) { try { ok = sessionStorage.getItem("nu-chave") === esperado; } catch (e) { /* ok */ } }
-  if (ok) return;
+  if (window.top !== window.self) {
+    document.documentElement.style.visibility = "hidden";
+    try { window.top.location = window.self.location; } catch (e) { /* bloqueado */ }
+    return;
+  }
+  if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js"); } catch (e) { /* ok */ } }
+  if (window.CONTEUDO && typeof window.CONTEUDO === "object") return;
 
   var aqui = location.pathname.split("/").pop() || "index.html";
   document.documentElement.style.visibility = "hidden";

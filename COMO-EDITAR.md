@@ -89,16 +89,17 @@ No fim do `conteudo.js`, em `segredos`:
 
 O contador de segredos (chave no topo) soma tudo sozinho. Para testar de novo do zero: menu **Segredos → "Recomeçar a caça aos segredos"**.
 
-### A chave do convite (tela de entrada)
+### A chave do convite (tela de entrada) — site trancado
 
-Antes de abrir qualquer página, o site mostra um convite pedindo a chave. No começo do `conteudo.js`, em `entrada`:
+Antes de abrir qualquer página, o site pede a chave. **A chave não fica em nenhum arquivo.** No site publicado, todo o conteúdo (textos, fotos, músicas e capas) está criptografado na pasta `cofre/`. Sem a chave certa, ninguém consegue ler nada, nem olhando o código no GitHub.
 
-- **senha** — a chave (hoje: `"1234"`). Maiúsculas, acentos e espaços não importam. Deixe `""` para tirar a tela de entrada.
-- **titulo** e **mensagem** — os textos do convite.
-
-Depois que ela acerta, o aparelho lembra e não pede mais. Se você **trocar a senha**, todos os aparelhos pedem a chave nova. Para ver a tela de novo no seu computador, troque a senha ou abra numa aba anônima.
-
-> A chave é um charme, não um cofre: quem abrir o código do site consegue lê-la. Não use uma senha que você usa em outro lugar.
+- Os arquivos originais (`conteudo.js`, `fotos/`, `musicas/`, `capas/`) ficam **só no seu computador** e não vão para o GitHub.
+- **Sempre antes de publicar**, dê dois cliques em **`proteger-site.bat`** e digite a chave. Ele atualiza a pasta `cofre/`.
+- **Trocar a chave:** rode o `proteger-site.bat` e digite a chave nova. Ele pede para confirmar, e todos os aparelhos passam a pedir a chave nova.
+- **Limite de tentativas:** 5 erros seguidos bloqueiam por 15 minutos; cada erro depois disso dobra o tempo (até 24 h).
+- Os textos `titulo` e `mensagem` de `entrada`, no `conteudo.js`, aparecem **antes** da chave: não escreva nada secreto neles.
+- Depois que ela acerta, o aparelho lembra e não pede mais.
+- **Não perca a chave:** sem ela não dá para abrir o cofre. Guarde também uma cópia dos arquivos originais.
 
 ---
 
@@ -128,6 +129,6 @@ O site é só um monte de arquivos (HTML, CSS, JS, fotos). Funciona em qualquer 
 1. Entre em <https://vercel.com/new>, escolha **"Deploy" sem repositório** (ou instale o app e arraste a pasta).
 2. Arraste a pasta `site_amor`. Em "Framework Preset", deixe **Other**. Pronto.
 
-Depois de publicar, sempre que trocar o `conteudo.js` ou adicionar fotos, envie os arquivos novos de novo.
+Depois de publicar, sempre que trocar o `conteudo.js` ou adicionar fotos: rode o **`proteger-site.bat`** e envie de novo (no GitHub: `git add .`, `git commit -m "..."`, `git push`). Na Hostinger/Vercel, envie tudo **menos** `conteudo.js`, `fotos/`, `musicas/` e `capas/` (os originais): o site lê a pasta `cofre/`.
 
 O site tem `noindex`: não aparece no Google. Mas quem tiver o link consegue abrir.

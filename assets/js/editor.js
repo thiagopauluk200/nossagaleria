@@ -15,7 +15,8 @@ let dados;
 try { dados = JSON.parse(sessionStorage.getItem("nu-rascunho") || "null"); } catch { dados = null; }
 if (!dados) dados = clonar(window.CONTEUDO || {});
 // rascunhos antigos não têm "entrada": usa a do conteudo.js atual (para não sumir com a tela da chave)
-dados.entrada = dados.entrada || clonar((window.CONTEUDO || {}).entrada || { senha: "", titulo: "", mensagem: "" });
+dados.entrada = dados.entrada || clonar((window.CONTEUDO || {}).entrada || { titulo: "", mensagem: "" });
+delete dados.entrada.senha; // a senha não fica mais no conteudo.js (veja proteger-site.bat)
 dados.casal = dados.casal || {};
 dados.galeria = dados.galeria || {};
 dados.memorias = dados.memorias || [];
@@ -95,12 +96,11 @@ function painelCasal() {
   const sub = document.createElement("p");
   sub.className = "ajuda";
   sub.style.marginBottom = "18px";
-  sub.textContent = "Antes de abrir o site, ela digita a chave do convite. Deixe a chave vazia para tirar essa tela.";
+  sub.textContent = "Antes de abrir o site, ela digita a chave do convite. A chave não fica aqui: ela é escolhida no proteger-site.bat, que tranca o site antes de publicar. Estes dois textos aparecem antes da chave, então não escreva nada secreto neles.";
   const e = document.createElement("div");
   e.className = "campos";
   const en = dados.entrada;
   e.append(
-    campo(en, "senha", "Chave do convite", { ajuda: "Ao trocar, o site pede a chave nova em todos os aparelhos. É só um charme: não use uma senha de verdade." }),
     campo(en, "titulo", "Frase de cima", { ajuda: "Ex.: “Um convite para você”." }),
     campo(en, "mensagem", "Mensagem", { cheio: true, area: true })
   );
@@ -400,9 +400,9 @@ ${linhaOpc("capa", m.capa, "      ")}${linhaOpc("cor", m.cor, "      ")}${linhaO
 
 window.CONTEUDO = {
 
-  /* ENTRADA — a chave do convite. senha vazia ("") tira a tela de entrada. */
+  /* ENTRADA — textos do convite (aparecem ANTES da chave: nada secreto aqui).
+     A chave não fica neste arquivo: ela é pedida pelo proteger-site.bat. */
   entrada: {
-    senha: ${J((d.entrada || {}).senha)},
     titulo: ${J((d.entrada || {}).titulo)},
     mensagem: ${J((d.entrada || {}).mensagem)}
   },

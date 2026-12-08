@@ -12,21 +12,15 @@ Se for usar outro computador, instale antes:
 
 
 ---------------------------------------------------------------------
-ANTES DE COMEÇAR — LEIA ISTO
+ANTES DE COMEÇAR — O SITE É TRANCADO
 ---------------------------------------------------------------------
 
-No plano grátis do GitHub, o GitHub Pages só funciona com repositório
-PÚBLICO. Isso quer dizer que QUALQUER pessoa pode ver todos os arquivos:
-as fotos, as cartas, a senha do convite, a resposta da carta trancada
-e os segredos que estão no conteudo.js.
-O site tem "noindex" (não aparece no Google), mas quem achar o seu
-perfil do GitHub vê o repositório.
+O repositório é público, mas o conteúdo NÃO: textos, fotos, músicas e
+capas vão criptografados (pasta "cofre"), e a chave não está em arquivo
+nenhum. Os originais (conteudo.js, fotos/, musicas/, capas/) ficam só no
+seu computador: o .gitignore impede que eles subam.
 
-Se isso incomodar:
-  - Use um nome de repositório discreto, ou
-  - Assine o GitHub Pro (permite Pages com repositório privado), ou
-  - Publique na Hostinger ou na Vercel (veja COMO-EDITAR.md).
-
+SEMPRE rode o "proteger-site.bat" antes de dar git add / commit / push.
 
 ---------------------------------------------------------------------
 PASSO 1 — ABRIR O TERMINAL NA PASTA DO SITE
@@ -143,7 +137,8 @@ Para acompanhar se já publicou:
 PASSO 8 — ATUALIZAR O SITE DEPOIS (sempre que mudar algo)
 ---------------------------------------------------------------------
 
-Trocou foto, texto, música? No terminal, na pasta site_amor:
+Trocou foto, texto, música? Primeiro dê dois cliques em
+"proteger-site.bat" e digite a chave. Depois, no terminal, na pasta site_amor:
 
     git add .
     git commit -m "Troquei as fotos"

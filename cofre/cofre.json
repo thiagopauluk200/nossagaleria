@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "kdf": {
+    "alg": "PBKDF2-SHA256",
+    "iter": 2000000,
+    "sal": "raGsfP8YliXYSE7T/WBNzA=="
+  },
+  "cifra": "AES-256-GCM",
+  "versao": "a650b3a4b20d225d"
+}

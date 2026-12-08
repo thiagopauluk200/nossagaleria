@@ -44,6 +44,9 @@
   flex: 1; min-width: 0; height: 54px; border: 0; background: transparent; outline: none;
   font: 500 22px var(--mono); letter-spacing: .32em; text-align: center; color: var(--ink);
 }
+.ent-campo input:disabled { background: transparent; color: var(--ink-35); cursor: not-allowed; }
+.ent-campo:has(input:disabled) { opacity: .55; }
+.ent-entrar:disabled { opacity: .5; cursor: not-allowed; }
 .ent-campo input::placeholder { color: var(--ink-35); letter-spacing: .32em; }
 .ent-ver { width: 44px; height: 44px; display: grid; place-items: center; flex: none; color: var(--ink-60); border-radius: 50%; transition: color .2s, background .2s; }
 .ent-ver:hover { color: var(--ink); background: var(--band); }
